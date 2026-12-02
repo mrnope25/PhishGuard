@@ -119,6 +119,45 @@ function analyze_text(string $text): array {
     return ['ok' => true, 'score' => $score, 'result' => scan_score_result($score), 'reasons' => $reasons, 'target' => ''];
 }
 
+/** Path to the Tesseract OCR program. Set 'tesseract_path' in config.php to override. */
+function tesseract_bin(): string {
+    $p = (string)(cfg('tesseract_path') ?? '');
+    return $p !== '' ? $p : 'C:\\Program Files\\Tesseract-OCR\\tesseract.exe';
+}
+
+/** True when Tesseract is installed and PHP can run it (and GD can decode the image). */
+function ocr_available(): bool {
+    return is_file(tesseract_bin()) && function_exists('shell_exec') && function_exists('imagecreatefromstring');
+}
+
+/**
+ * Reads the text in a screenshot with Tesseract OCR.
+ * Returns the text, or null when OCR is unavailable, fails, or finds no text.
+ */
+function ocr_image(string $path): ?string {
+    if (!ocr_available()) return null;
+    $raw = @file_get_contents($path);
+    $src = $raw === false ? false : @imagecreatefromstring($raw);
+    if ($src === false) return null;
+    // Small screenshots have tiny text, so enlarge them before OCR for better results.
+    if (imagesx($src) < 1600 && function_exists('imagescale')) {
+        $big = imagescale($src, imagesx($src) * 2);
+        if ($big !== false) { imagedestroy($src); $src = $big; }
+    }
+    // Re-encode as PNG so Tesseract always gets a format it reads (PNG, JPG or WEBP).
+    $tmp = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pgocr_' . bin2hex(random_bytes(8)) . '.png';
+    $saved = imagepng($src, $tmp);
+    imagedestroy($src);
+    if (!$saved) { @unlink($tmp); return null; }
+    $nul = DIRECTORY_SEPARATOR === '\\' ? 'NUL' : '/dev/null';
+    $cmd = escapeshellarg(tesseract_bin()) . ' ' . escapeshellarg($tmp) . ' stdout -l eng --psm 3 2>' . $nul;
+    $out = @shell_exec($cmd);
+    @unlink($tmp);
+    if (!is_string($out)) return null;
+    $text = trim((string)preg_replace('/[ \t]+/', ' ', $out));
+    return $text === '' ? null : $text;
+}
+
 /** Validates an uploaded screenshot. Returns an error message, or null when the file is fine. */
 function image_upload_error(?array $f): ?string {
     if (!$f || ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return 'Please choose a screenshot to upload.';
@@ -187,30 +226,48 @@ function threat_series(string $id, int $days = 7): array {
 
 /** Inline SVG line chart (no JavaScript needed). */
 function threat_chart_svg(array $series): string {
-    $W = 1000; $H = 280; $padX = 56; $padTop = 20; $padBottom = 40;
-    $vals = array_column($series, 'count');
-    $max = max(5, (int)(ceil(max($vals) / 5) * 5));
+    $W = 720; $H = 260; $padL = 44; $padR = 18; $padT = 28; $padB = 40;
     $n = count($series);
-    $plotH = $H - $padTop - $padBottom;
+    if ($n === 0) return '';
+    $vals = array_map(fn($p) => (int)$p['count'], $series);
+    $peak = max($vals);
+    $max = max(4, (int)(ceil($peak / 4) * 4));
+    $plotW = $W - $padL - $padR; $plotH = $H - $padT - $padB; $baseY = $padT + $plotH;
     $pts = [];
     foreach ($series as $i => $p) {
-        $x = $padX + $i * (($W - 2 * $padX) / max(1, $n - 1));
-        $y = $padTop + $plotH - ($p['count'] / $max) * $plotH;
-        $pts[] = [round($x, 1), round($y, 1)];
+        $x = $n > 1 ? $padL + $i * ($plotW / ($n - 1)) : $padL + $plotW / 2;
+        $y = $baseY - ($vals[$i] / $max) * $plotH;
+        $pts[] = [round($x, 1), round(min($baseY, max($padT, $y)), 1)];
     }
-    $line = implode(' ', array_map(fn($p) => $p[0] . ',' . $p[1], $pts));
-    $baseY = $padTop + $plotH;
-    $area = $line . ' ' . ($W - $padX) . ',' . $baseY . ' ' . $padX . ',' . $baseY;
-    $svg = '<svg class="chart-svg" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="Threats detected in the last 7 days">';
+    // Smooth curve: Catmull-Rom points converted to cubic Bezier segments.
+    $d = 'M' . $pts[0][0] . ' ' . $pts[0][1];
+    for ($i = 0; $i < $n - 1; $i++) {
+        $p0 = $pts[max(0, $i - 1)]; $p1 = $pts[$i]; $p2 = $pts[$i + 1]; $p3 = $pts[min($n - 1, $i + 2)];
+        $c1x = $p1[0] + ($p2[0] - $p0[0]) / 6; $c1y = $p1[1] + ($p2[1] - $p0[1]) / 6;
+        $c2x = $p2[0] - ($p3[0] - $p1[0]) / 6; $c2y = $p2[1] - ($p3[1] - $p1[1]) / 6;
+        $d .= ' C' . round($c1x, 1) . ' ' . round($c1y, 1) . ' ' . round($c2x, 1) . ' ' . round($c2y, 1) . ' ' . $p2[0] . ' ' . $p2[1];
+    }
+    $first = $pts[0]; $last = $pts[$n - 1];
+    $area = $d . ' L' . $last[0] . ' ' . $baseY . ' L' . $first[0] . ' ' . $baseY . ' Z';
+    $peakIdx = array_search($peak, $vals, true);
+
+    $svg = '<svg class="chart-svg" viewBox="0 0 ' . $W . ' ' . $H . '" role="img" aria-label="Threats detected in the last 7 days">'
+         . '<defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fill-top"/><stop offset="1" class="fill-bot"/></linearGradient></defs>';
     for ($g = 0; $g <= 4; $g++) {
-        $y = round($padTop + $plotH - ($g / 4) * $plotH, 1);
-        $svg .= '<line class="grid-line" x1="' . $padX . '" x2="' . ($W - $padX) . '" y1="' . $y . '" y2="' . $y . '"/>'
-              . '<text class="axis-t" x="' . ($padX - 14) . '" y="' . ($y + 7) . '" text-anchor="end">' . (int)round($max * $g / 4) . '</text>';
+        $y = round($baseY - ($g / 4) * $plotH, 1);
+        $svg .= '<line class="grid-line" x1="' . $padL . '" x2="' . ($W - $padR) . '" y1="' . $y . '" y2="' . $y . '"/>'
+              . '<text class="axis-t" x="' . ($padL - 12) . '" y="' . ($y + 4) . '" text-anchor="end">' . (int)round($max * $g / 4) . '</text>';
     }
-    $svg .= '<polygon class="area" points="' . $area . '"/><polyline class="trend" points="' . $line . '"/>';
+    $svg .= '<path class="area" d="' . $area . '"/><path class="trend" d="' . $d . '"/>';
     foreach ($pts as $i => $p) {
-        $svg .= '<circle class="dot" cx="' . $p[0] . '" cy="' . $p[1] . '" r="8"><title>' . h($series[$i]['label']) . ': ' . (int)$series[$i]['count'] . ' threat(s)</title></circle>'
-              . '<text class="axis-t" x="' . $p[0] . '" y="' . ($H - 8) . '" text-anchor="middle">' . h($series[$i]['label']) . '</text>';
+        $isPeak = ($i === $peakIdx && $peak > 0);
+        $svg .= '<circle class="' . ($isPeak ? 'dot-peak' : 'dot') . '" cx="' . $p[0] . '" cy="' . $p[1] . '" r="' . ($isPeak ? 6 : 4.5) . '">'
+              . '<title>' . h($series[$i]['label']) . ': ' . $vals[$i] . ' threat(s)</title></circle>'
+              . '<text class="axis-t" x="' . $p[0] . '" y="' . ($H - 12) . '" text-anchor="middle">' . h($series[$i]['label']) . '</text>';
+    }
+    if ($peak > 0) {
+        $svg .= '<text class="peak-label" x="' . $pts[$peakIdx][0] . '" y="' . ($pts[$peakIdx][1] - 14) . '" text-anchor="middle">'
+              . $peak . ' threat' . ($peak === 1 ? '' : 's') . '</text>';
     }
     return $svg . '</svg>';
 }
