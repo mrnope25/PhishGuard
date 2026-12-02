@@ -12,16 +12,9 @@ $ipLeft = ip_block_left();
 $reset = $_SESSION['reset'] ?? null;
 if ($reset && time() - $reset['at'] > FLOW_TTL) { unset($_SESSION['reset']); $reset = null; }
 
-/** The 3 questions shown for an unknown username are derived from the name itself, so they stay stable between tries. */
+/** Unknown usernames get the same three seeded questions as everyone else, so the page does not reveal which accounts exist. */
 function fake_questions(string $typed): array {
-    $ids = array_keys(QUESTION_BANK);
-    $seed = hash_hmac('sha256', ukey($typed), (string)cfg('otp_pepper'), true);
-    $pick = [];
-    for ($i = 0; count($pick) < 3; $i++) {
-        $q = $ids[ord($seed[$i % strlen($seed)]) % count($ids)];
-        if (!in_array($q, $pick, true)) $pick[] = $q;
-    }
-    return $pick;
+    return AUTH_QUESTION_IDS;
 }
 
 if (is_post()) {

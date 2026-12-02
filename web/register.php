@@ -80,7 +80,7 @@ page_start(['title' => 'Register', 'nav' => 'register', 'main' => 'scroll']);
       <?php in('email', 'Email', true, ['type' => 'email', 'maxlength' => '100', 'placeholder' => 'you@example.com']); ?>
       <div class="field">
         <?= field_label('username', 'Username') ?>
-        <input id="username" name="username" type="text" maxlength="20" autocomplete="off" placeholder="6–20 letters/digits, starts with a letter">
+        <input id="username" name="username" type="text" maxlength="18" autocomplete="off" placeholder="6–18 letters/digits, starts with a letter">
         <p class="hint" id="usernameHint" data-state=""></p>
         <?= field_error('username') ?>
       </div>
@@ -114,11 +114,12 @@ page_start(['title' => 'Register', 'nav' => 'register', 'main' => 'scroll']);
 
     <!-- Step 5 · Security questions -->
     <div class="step" data-step="5" data-title="<?= h($steps[4]) ?>">
-      <p class="muted small">Pick 3 different questions. You will use one of them if you ever forget your password. Answers use letters and spaces only.</p>
-      <?php foreach ([1, 2, 3] as $i): ?>
+      <p class="muted small">Answer the three security questions below. You will use one of them if you ever forget your password. Answers use letters and spaces only.</p>
+      <?php foreach (AUTH_QUESTION_IDS as $i => $qid): $n = $i + 1; ?>
         <div class="qa">
-          <?php sel("q$i", "Security Question $i", QUESTION_BANK); ?>
-          <?php in("a$i", "Answer $i", true, ['maxlength' => '50']); ?>
+          <input type="hidden" name="q<?= $n ?>" value="<?= (int)$qid ?>">
+          <p class="muted small"><b>Security Question <?= $n ?>:</b> <?= h(QUESTION_BANK[$qid]) ?></p>
+          <?php in("a$n", "Answer $n", true, ['maxlength' => '50']); ?>
         </div>
       <?php endforeach; ?>
     </div>
