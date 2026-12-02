@@ -19,11 +19,11 @@ PHP 8.1+ / MySQL 8 (or MariaDB 10.4+) / vanilla JS. Glassmorphism UI continued f
 ## Design decisions (for the defence)
 - **Registration** is a 6-step glass wizard: Profile → Address → Account → Details → Security → Verify.
   Each step is validated before "Next"; the server re-validates everything.
-- **Hashing vs encryption**: passwords, security answers and OTPs are one-way (Argon2id / HMAC-SHA256).
+- **Hashing vs encryption**: passwords use Argon2id when the PHP build supports it, otherwise bcrypt. OTPs and security answers use HMAC-SHA256.
   The mobile number must be shown back to its owner, so it is AES-256-GCM encrypted with a key kept in `config.php`.
 - **Lockout** is stored in the database per typed username (so fake and real usernames behave the same);
   a lock cannot be bypassed by editing the page. IP blocking is separate (10 failures / 10 min → 10 min block).
 - **Alert emails** are sent once per lockout tier, never per attempt, and only for real accounts.
 - **Log-in order**: username + password + CAPTCHA → email OTP → session created. No session exists before the OTP.
-- **Append-only log**: the app only INSERTs/SELECTs `activity_log`; the suggested DB user has UPDATE/DELETE revoked on it.
+- **Append-only log**: the app only INSERTs/SELECTs `activity_log`; the schema includes a REVOKE for UPDATE/DELETE on it that you must run manually.
 - **Admin** is created from the command line only and is shown a read-only dashboard.
