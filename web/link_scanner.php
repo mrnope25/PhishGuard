@@ -36,15 +36,17 @@ shell_head('link', 'Link Scanner', 'Link Scanner', 'Check if a link is safe or p
 <section class="glass wide-card">
   <form method="post" action="<?= h(url('link_scanner')) ?>" class="scan-form" id="linkForm" autocomplete="off">
     <?= csrf_field() ?>
-    <div class="search-wrap">
+    <div class="scan-field">
       <label for="url" class="form-title">Enter Link to Scan</label>
-      <div class="search-wrap">
-        <?= icon('link') ?>
-        <input type="text" id="url" name="url" maxlength="500" required placeholder="https://example.com or paste suspicious link here…">
+      <div class="scan-input-row">
+        <div class="search-wrap">
+          <?= icon('link') ?>
+          <input type="text" id="url" name="url" maxlength="500" required placeholder="https://example.com or paste suspicious link here…">
+        </div>
+        <button type="submit" class="btn primary scan-btn">Scan Link</button>
       </div>
       <p class="hint-line">Paste the complete URL, including https://, to check for suspicious patterns.</p>
     </div>
-    <button type="submit" class="btn primary">Scan Link</button>
   </form>
   <?php if ($error): ?><div class="alert bad" role="alert"><?= h($error) ?></div><?php endif; ?>
 </section>
