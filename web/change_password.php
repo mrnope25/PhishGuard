@@ -53,7 +53,7 @@ page_start(['title' => 'Change Password', 'nav' => 'public', 'main' => 'scroll']
   <div class="card-head">
     <div class="badge-ico"><?= logo_svg() ?></div>
     <h2 id="t">Choose a new password</h2>
-    <p class="muted">Use at least 8 characters. Your last 3 passwords cannot be reused.</p>
+    <p class="muted">Use at least <?= PASSWORD_MIN ?> characters. Your last 3 passwords cannot be reused.</p>
   </div>
   <form method="post" action="<?= h(url('change_password')) ?>" novalidate autocomplete="off" data-username="<?= h($user['username']) ?>">
     <?= csrf_field() ?>

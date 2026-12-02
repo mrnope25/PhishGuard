@@ -65,13 +65,13 @@
       if (!/^[A-Za-z]/.test(v)) return 'Username must start with a letter.';
       if (!/^[A-Za-z0-9]+$/.test(v)) return 'Username may contain letters and digits only.';
       if (v.length < 6) return 'Username must be at least 6 characters.';
-      if (v.length > 20) return 'Username must not exceed 20 characters.';
+      if (v.length > 18) return 'Username must not exceed 18 characters.';
       return null;
     },
     strength(p, username) {
       const len = Array.from(p).length;
       const classes = (/[a-z]/.test(p) ? 1 : 0) + (/[A-Z]/.test(p) ? 1 : 0) + (/\d/.test(p) ? 1 : 0) + (/[^A-Za-z0-9]/.test(p) ? 1 : 0);
-      if (len < 8 || classes < 3) return 'weak';
+      if (len < 10 || classes < 3) return 'weak';
       if (COMMON.indexOf(p.toLowerCase()) !== -1) return 'weak';
       if (username && username.length >= 4 && p.toLowerCase().indexOf(username.toLowerCase()) !== -1) return 'weak';
       if (len >= 12 && classes === 4) return 'strong';
@@ -80,9 +80,9 @@
     password(p, username) {
       if (p === '') return 'Password is required.';
       const len = Array.from(p).length;
-      if (len < 8) return 'Password must be at least 8 characters.';
+      if (len < 10) return 'Password must be at least 10 characters.';
       if (len > 64) return 'Password must not exceed 64 characters.';
-      if (V.strength(p, username) === 'weak') return 'Password is too weak. Use 8+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.';
+      if (V.strength(p, username) === 'weak') return 'Password is too weak. Use 10+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.';
       return null;
     },
     /** @returns {{err:string|null, age:number|null}} */

@@ -1,7 +1,7 @@
 /* Live password strength meter: Weak / Medium / Strong (same formula as the server) */
 (function () {
   const LABEL = {
-    weak: 'Weak — use 8+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.',
+    weak: 'Weak — use 10+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.',
     medium: 'Medium — good. Use 12+ characters with all four kinds to make it Strong.',
     strong: 'Strong'
   };

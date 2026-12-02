@@ -5,24 +5,27 @@ const APP_NAME = 'PhishGuard';
 
 // Security settings (from the project handout, section 1)
 const USERNAME_MIN = 6;
-const USERNAME_MAX = 20;
-const PASSWORD_MIN = 8;
+const USERNAME_MAX = 18;                  // seed: 16 + (D2 mod 5), D1=3 D2=2
+const PASSWORD_MIN = 10;                  // seed: 8 + (D2 mod 4)
 const PASSWORD_MAX = 64;
-const NAME_MAX = 50;
-const FORGOT_LINK_AFTER = 2;                 // failed log-ins before "Forgot Password?" appears
-const LOCK_TIERS = [1 => 15, 2 => 30, 3 => 60];   // seconds; tier n at 3n consecutive failures
+const NAME_MAX = 22;                       // seed: 20 + D2
+const FORGOT_LINK_AFTER = 3;                 // failed log-ins before "Forgot Password?" appears
+const LOCK_TIERS = [1 => 18, 2 => 36, 3 => 72];   // seconds; tier n at 3n consecutive failures
 const OTP_TTL = 300;                         // 5 minutes
 const OTP_MAX_TRIES = 3;
 const OTP_COOLDOWN = 60;                     // seconds between sends
 const OTP_MAX_RESENDS = 3;                   // per 15 minutes (so 4 sends in the window)
 const OTP_WINDOW = 900;
-const IDLE_TIMEOUT = 900;                    // 15 minutes
+const IDLE_TIMEOUT = 480;                    // seed: 8 minutes
 const IDLE_WARNING = 60;                     // warn 1 minute before
 const IP_BLOCK_THRESHOLD = 10;               // failures within window, any account
 const IP_BLOCK_WINDOW = 600;                 // 10 minutes
 const IP_BLOCK_DURATION = 600;               // 10 minutes
 const PASSWORD_HISTORY = 3;
 const FLOW_TTL = 900;                        // pre-login flows (OTP, reset) expire after 15 min
+
+// Seed auth questions (A=Q3, B=Q6, C=Q8). Registration uses these three, in order.
+const AUTH_QUESTION_IDS = [3, 6, 8];
 
 const QUESTION_BANK = [
     1 => 'What was the name of your first pet?',

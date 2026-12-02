@@ -11,7 +11,7 @@ function v_name(string $v, string $label, bool $required = true): ?string {
     if (preg_match('/[^\p{L} ]/u', $v))         return "Special characters are not allowed in $label.";
     $len = mb_strlen($v);
     if ($len < 2)                               return "$label must be at least 2 characters.";
-    if ($len > NAME_MAX)                        return "$label must not exceed 50 characters.";
+    if ($len > NAME_MAX)                        return "$label must not exceed " . NAME_MAX . " characters.";
     if (mb_strtoupper($v) === $v)               return 'Do not use all capital letters.';
     if (preg_match('/(\p{L})\1\1/iu', $v))      return 'Three consecutive identical letters are not allowed.';
     return v_title_case($v, 'First letter of your name must be capital.',
@@ -50,7 +50,7 @@ function v_place(string $v, string $label): ?string {
     if (!preg_match('/^[A-Za-z ]+$/', $v)) return "$label may contain letters and spaces only.";
     $l = strlen($v);
     if ($l < 2)  return "$label must be at least 2 characters.";
-    if ($l > 50) return "$label must not exceed 50 characters.";
+    if ($l > 50) return "$label must not exceed " . NAME_MAX . " characters.";
     $msg = "Each word in $label must start with a capital letter and the rest lowercase (example: San Jose).";
     return v_title_case($v, $msg, $msg);
 }
@@ -71,8 +71,8 @@ function v_username(string $v): ?string {
     if ($v === '') return 'Username is required.';
     if (!preg_match('/^[A-Za-z]/', $v)) return 'Username must start with a letter.';
     if (!preg_match('/^[A-Za-z0-9]+$/', $v)) return 'Username may contain letters and digits only.';
-    if (strlen($v) < USERNAME_MIN) return 'Username must be at least 6 characters.';
-    if (strlen($v) > USERNAME_MAX) return 'Username must not exceed 20 characters.';
+    if (strlen($v) < USERNAME_MIN) return 'Username must be at least ' . USERNAME_MIN . ' characters.';
+    if (strlen($v) > USERNAME_MAX) return 'Username must not exceed ' . USERNAME_MAX . ' characters.';
     return null;
 }
 
@@ -89,10 +89,10 @@ function password_strength(string $p, string $username = ''): string {
 
 function v_password(string $p, string $username = ''): ?string {
     if ($p === '') return 'Password is required.';
-    if (mb_strlen($p) < PASSWORD_MIN) return 'Password must be at least 8 characters.';
+    if (mb_strlen($p) < PASSWORD_MIN) return 'Password must be at least ' . PASSWORD_MIN . ' characters.';
     if (mb_strlen($p) > PASSWORD_MAX) return 'Password must not exceed 64 characters.';
     if (password_strength($p, $username) === 'Weak') {
-        return 'Password is too weak. Use 8+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.';
+        return 'Password is too weak. Use 10+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.';
     }
     return null;
 }
@@ -186,12 +186,10 @@ function validate_registration(array $in): array {
     $set('scam_channel', v_choice($s('scam_channel'), SCAM_CHANNELS, 'Scam Channel'));
     $set('purpose',      v_purpose($s('purpose')));
 
-    $qs = [];
-    foreach ([1, 2, 3] as $i) {
+    foreach (array_keys(AUTH_QUESTION_IDS) as $idx) {
+        $i = $idx + 1;
         $q = (int)($in["q$i"] ?? 0);
-        if (!isset(QUESTION_BANK[$q])) { $set("q$i", 'Please choose a security question.'); }
-        elseif (in_array($q, $qs, true)) { $set("q$i", 'Choose three different questions.'); }
-        $qs[] = $q;
+        if ($q !== AUTH_QUESTION_IDS[$idx]) { $set("q$i", 'Security question does not match this system. Please reload the page.'); }
         $set("a$i", v_answer($s("a$i")));
     }
 
