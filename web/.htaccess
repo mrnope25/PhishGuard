@@ -1,0 +1,27 @@
+Options -Indexes
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Opening any .php file directly in the address bar -> Page Not Found
+RewriteCond %{THE_REQUEST} \s/+[^\s?]*\.php[\s?] [NC]
+RewriteRule ^ - [R=404,L]
+
+# Typing a .js/.css file into the address bar (not loaded by a page) -> Page Not Found
+RewriteCond %{HTTP:Sec-Fetch-Dest} ^document$ [NC]
+RewriteRule \.(js|map)$ - [R=404,L]
+
+# The php/ folder is internal only
+RewriteRule ^php/(?!(check_availability|register_submit|otp_resend|admin_data|session_ping)$) - [R=404,L]
+
+# Clean URLs: /login -> login.php, /php/otp_resend -> php/otp_resend.php
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+</IfModule>

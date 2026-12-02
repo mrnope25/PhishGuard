@@ -1,0 +1,5 @@
+{
+  "name": "phishguard/app",
+  "description": "PhishGuard — secure registration and log-in system",
+  "require": { "php": ">=8.1", "phpmailer/phpmailer": "^6.9" }
+}
