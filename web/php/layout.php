@@ -34,6 +34,10 @@ function icon(string $name): string {
         'scan'     => ['M4 8V4h4', 'M20 8V4h-4', 'M4 16v4h4', 'M20 16v4h-4', 'M4 12h16'],
         'doc'      => ['M7 3h7l5 5v13H7z', 'M14 3v5h5'],
         'lock'     => ['M6 11h12v10H6z', 'M8 11V7a4 4 0 0 1 8 0v4'],
+        'bolt'     => ['M13 2L4 14h7l-1 8 9-12h-7z'],
+        'bars'     => ['M6 20v-6', 'M12 20V5', 'M18 20v-10'],
+        'trend'    => ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'],
+        'calendar' => ['M3 5h18v16H3z', 'M3 10h18', 'M8 3v4', 'M16 3v4'],
     ];
     $out = '<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
     foreach ($paths[$name] ?? [] as $d) { $out .= '<path d="' . $d . '"/>'; }
@@ -82,8 +86,8 @@ function render_shell(string $active): void {
         ['image_scanner', 'Image Scanner', 'image'],
         ['scan_history', 'Scan History', 'history'],
     ];
-    echo '<aside class="side" aria-label="Main menu"><a class="brand side-brand" href="' . h(url('dashboard')) . '"><div class="logo-box">' . logo_svg() . '</div>'
-       . '<span class="brand-name">Phish<b>Guard</b></span></a><p class="side-tag">Scan. Detect. Stay Safe.</p>'
+    echo '<aside class="side" aria-label="Main menu"><div class="brand side-brand"><div class="logo-box">' . logo_svg() . '</div>'
+       . '<span class="brand-name">Phish<b>Guard</b></span></div><p class="side-tag">Scan. Detect. Stay Safe.</p>'
        . '<p class="menu-label">MAIN MENU</p><div class="side-nav">';
     foreach ($items as [$key, $label, $ic]) {
         $cls = $key === $active ? 'side-link active' : 'side-link';
@@ -104,6 +108,10 @@ function render_shell(string $active): void {
        . '<a class="acct-link" href="' . h(url('profile')) . '">' . icon('user') . '<span>My Profile</span></a>'
        . '<form method="post" action="' . h(url('logout')) . '" class="acct-form">' . csrf_field()
        . '<button type="submit" class="acct-link danger">' . icon('logout') . '<span>Sign Out</span></button></form>'
+       . '<div class="acct-theme"><div class="dots">'
+       . '<button type="button" data-pick="green" aria-label="Green theme" title="Green theme"></button>'
+       . '<button type="button" data-pick="black" aria-label="Black theme" title="Black theme"></button>'
+       . '<button type="button" data-pick="blue" aria-label="Blue theme" title="Blue theme"></button></div></div>'
        . '</div></details></div>';
 }
 
@@ -134,7 +142,7 @@ function page_start(array $o = []): void {
        . '<link rel="stylesheet" href="' . h(url('css/style.css')) . '">'
        . '<script src="' . h(url('js/theme-init.js')) . '"></script></head>'
        . '<body' . ($prot ? ' data-protected="1" data-idle="' . IDLE_TIMEOUT . '" data-warn="' . IDLE_WARNING . '"' : '') . '>'
-       . '<div class="bg"></div><canvas id="net"></canvas>';
+       . ($shell ? '<div class="bg bg-static"></div>' : '<div class="bg"></div><canvas id="net"></canvas>');
     if ($shell) {
         echo '<div class="app shell">';
         render_shell((string)($o['active'] ?? ''));
@@ -159,15 +167,18 @@ function page_end(array $scripts = []): void {
     } else {
         echo '</main>';
     }
-    echo '<footer><span>© ' . date('Y') . ' John Hope Maribao. All rights reserved.</span>'
-       . '<a class="foot-link" href="' . h(url('privacy')) . '">Privacy Notice</a>'
-       . '<div class="dots">'
-       . '<button type="button" data-pick="green" aria-label="Green theme" title="Green theme"></button>'
-       . '<button type="button" data-pick="black" aria-label="Black theme" title="Black theme"></button>'
-       . '<button type="button" data-pick="blue" aria-label="Blue theme" title="Blue theme"></button></div></footer>';
+    if (empty($GLOBALS['__pg_shell'])) {   // footer and theme dots only on public pages (home, login, register)
+        echo '<footer><span>© ' . date('Y') . ' John Hope Maribao. All rights reserved.</span>'
+           . '<a class="foot-link" href="' . h(url('privacy')) . '">Privacy Notice</a>'
+           . '<div class="dots">'
+           . '<button type="button" data-pick="green" aria-label="Green theme" title="Green theme"></button>'
+           . '<button type="button" data-pick="black" aria-label="Black theme" title="Black theme"></button>'
+           . '<button type="button" data-pick="blue" aria-label="Blue theme" title="Blue theme"></button></div></footer>';
+    }
     if (!empty($GLOBALS['__pg_shell'])) echo '</div>';   // .content
     echo '</div>';                                         // .app
-    foreach (array_merge(['scanner-bg', 'common'], $scripts) as $s) {
+    $bgScripts = empty($GLOBALS['__pg_shell']) ? ['scanner-bg'] : [];   // animated background only on public pages
+    foreach (array_merge($bgScripts, ['common'], $scripts) as $s) {
         echo '<script src="' . h(url('js/' . $s . '.js')) . '" defer></script>';
     }
     echo '</body></html>';
