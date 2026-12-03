@@ -719,9 +719,10 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 
 /* ---------- Threat Insights chart (professional look) ---------- */
 .chart-svg{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
-.grid-line{stroke:rgba(var(--ac),.16);stroke-width:1;stroke-dasharray:3 6}
+.grid-line{stroke:rgba(var(--ac),.1);stroke-width:1;stroke-dasharray:3 6}
 .axis-t{fill:var(--muted);font-size:12px;font-weight:500;font-family:inherit}
-.fill-top{stop-color:rgb(var(--ac-soft));stop-opacity:.42}
+.fill-top{stop-color:rgb(var(--ac-soft));stop-opacity:.3}
+.fill-top{stroke-color:rgb(var(--ac-soft));stop-opacity:.42}
 .fill-bot{stop-color:rgb(var(--ac-soft));stop-opacity:0}
 .area{fill:url(#trendFill)}
 .trend{fill:none;stroke:rgb(var(--ac-soft));stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
