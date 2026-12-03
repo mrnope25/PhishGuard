@@ -453,7 +453,7 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .link-more{font-size:14px;text-decoration:none;color:rgb(var(--ac-light))}
 .scan-list{display:flex;flex-direction:column}
 .scan-row{display:flex;align-items:center;gap:14px;padding:12px 8px;border-top:1px solid rgba(255,255,255,.07);color:var(--text);text-decoration:none;border-radius:10px;transition:background .2s}
-.scan-row:hover{background:rgba(var(--ac),.07)}
+.scan-row:hover{background:rgba(var(--ac),.12)}
 .scan-row:first-child{border-top:0}
 .scan-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:rgba(var(--ac),.16);color:rgb(var(--ac-light))}
 .scan-ico .ico-svg{width:18px;height:18px}
