@@ -481,6 +481,7 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .area{fill:rgba(var(--ac),.22)}
 .dot{fill:rgb(var(--ac-light));stroke:var(--bg);stroke-width:3}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chart-head + .muted{margin:-6px 0 14px}
 .chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(var(--ac),.15);border:1px solid rgba(var(--ac),.4);color:rgb(var(--ac-light))}
 .chip.bad{background:rgba(255,107,134,.18);border-color:rgba(255,107,134,.5);color:#ffc6d1}
 
