@@ -797,3 +797,6 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .acct-theme .dots button.active{box-shadow:none}
 .acct-theme .dots button[data-pick="black"].active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .result-row:has(.page-badge){opacity:.72;filter:saturate(.7)}
+.tips-list{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.tips-list li{position:relative;padding:10px 12px 10px 30px;border-radius:12px;background:rgba(var(--ac),.06);border:1px solid rgba(var(--ac),.12);font-size:14px;color:var(--muted);line-height:1.5}
+.tips-list li::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgb(var(--ac-soft));box-shadow:0 0 8px rgba(var(--ac-soft),.7)}
