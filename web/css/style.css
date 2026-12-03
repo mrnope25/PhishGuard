@@ -273,6 +273,7 @@ input[type=date]{color-scheme:dark}
 .btn.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--hot),.5);color:var(--cta-text)}
 .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 .btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.shell .btn.ghost:hover:not(:disabled){border-color:rgba(var(--ac-soft),.5)}
 .btn.block{display:block;width:100%;margin-top:8px}
 .btn:disabled,.btn.disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .icon-btn{padding:10px 14px;font-size:20px;line-height:1}
