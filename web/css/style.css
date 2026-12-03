@@ -78,7 +78,7 @@ a:hover{color:var(--text)}
 @keyframes drift2{to{transform:translate(-140px,-60px) scale(1.1)}}
 /* User area: static color glow only, no moving blobs or canvas animation */
 .bg-static::before,.bg-static::after{display:none}
-.bg-static{background:linear-gradient(135deg,#45223B 0%,#030918 100%)}
+.bg-static{background:linear-gradient(135deg,#45223B 0%,#020713 100%)}
 #net{position:fixed;inset:0;z-index:1;width:100%;height:100%}
 
 /* ---------- Layout ---------- */
