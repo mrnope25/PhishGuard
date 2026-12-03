@@ -38,5 +38,5 @@ page_start(['title' => 'Privacy Notice', 'nav' => $a ? 'app' : 'public', 'main' 
   <h3>7. Your consent</h3>
   <p>By ticking the consent box during registration you confirm that you have read this notice and agree to the processing
      of your personal data described above. The date and time of your consent are recorded.</p>
-</article>
+  </article>
 <?php page_end(); ?>
