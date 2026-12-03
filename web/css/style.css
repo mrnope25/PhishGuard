@@ -518,7 +518,7 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .report-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-color:rgba(255,107,134,.4)}
 .report-bar p{font-size:14px;color:var(--muted);margin-top:4px}
 .danger-text{color:var(--danger);font-size:16px}
-.btn.outline-bad{background:transparent;border:1px solid rgba(255,107,134,.6);color:var(--danger);display:inline-flex;align-items:center;gap:8px}
+.btn.outline-bad{background:transparent;border:1px solid rgba(255,107,134,.4);color:#ffc6d1;display:inline-flex;align-items:center;gap:8px}
 .btn.outline-bad:hover{background:rgba(255,107,134,.12)}
 .data-table th{text-align:left;color:rgb(var(--ac-light));font-weight:600;font-size:13px;padding:10px 12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid rgba(var(--ac),.35);background:rgba(var(--ac),.1);white-space:nowrap}
 .btn.sm{padding:9px 16px;font-size:14px}
