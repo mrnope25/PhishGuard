@@ -796,3 +796,4 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .acct-theme .dots button:hover{scale:1.2}
 .acct-theme .dots button.active{box-shadow:none}
 .acct-theme .dots button[data-pick="black"].active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.result-row:has(.page-badge){opacity:.72;filter:saturate(.7)}
