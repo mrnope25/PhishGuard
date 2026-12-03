@@ -28,7 +28,8 @@ page_start(['title' => 'Privacy Notice', 'nav' => $a ? 'app' : 'public', 'main' 
      shared with third parties, except the email delivery service needed to send your codes and alerts.</p>
 
   <h3>5. How long we keep it</h3>
-  <p>Account data is kept while your account is active. Security logs are kept so that attacks can be investigated.</p>
+  <p>Account data is kept for as long as the account exists. The system does not delete data automatically. Records are removed 
+   only by the administrator, directly from the database, upon the account owner's request. Security logs are kept for security monitoring for the duration of the project.</p>
 
   <h3>6. Your rights</h3>
   <p>Under RA 10173 you have the right to be informed, to access your data, to object, to correct inaccurate data, to request
