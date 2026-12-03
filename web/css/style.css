@@ -520,8 +520,9 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .danger-text{color:var(--danger);font-size:16px}
 .btn.outline-bad{background:transparent;border:1px solid rgba(255,107,134,.6);color:var(--danger);display:inline-flex;align-items:center;gap:8px}
 .btn.outline-bad:hover{background:rgba(255,107,134,.12)}
-.btn.outline-bad .ico-svg{width:16px;height:16px}
+.data-table th{text-align:left;color:rgb(var(--ac-light));font-weight:600;font-size:13px;padding:10px 12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid rgba(var(--ac),.35);background:rgba(var(--ac),.1);white-space:nowrap}
 .btn.sm{padding:9px 16px;font-size:14px}
+.data-table tbody tr:hover{background:rgba(var(--ac),.07)}
 .data-table{width:100%;border-collapse:collapse;font-size:14px}
 .data-table th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:10px 12px;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
 .data-table td{padding:12px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
