@@ -801,3 +801,5 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .tips-list li{position:relative;padding:10px 12px 10px 30px;border-radius:12px;background:rgba(var(--ac),.06);border:1px solid rgba(var(--ac),.12);font-size:14px;color:var(--muted);line-height:1.5}
 .tips-list li::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgb(var(--ac-soft));box-shadow:0 0 8px rgba(var(--ac-soft),.7)}
 .scan-btn{padding:13px 28px;font-size:15.5px;min-width:140px}
+.pager-links a{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;border:1px solid rgba(var(--ac),.3);background:rgba(var(--ac),.08);color:rgb(var(--ac-light));text-decoration:none;font-size:13px;font-weight:600;transition:background .2s}
+.pager-links a:hover{background:rgba(var(--ac),.18)}
