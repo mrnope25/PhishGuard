@@ -726,7 +726,7 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .area{fill:url(#trendFill)}
 .trend{fill:none;stroke:rgb(var(--ac-soft));stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .dot{fill:var(--bg-2);stroke:rgb(var(--ac-light));stroke-width:2}
-.dot-peak{fill:rgb(var(--ac-light));stroke:var(--bg);stroke-width:2.5}
+.dot-peak{fill:#F87171;stroke:var(--bg);stroke-width:2.5}
 .peak-label{fill:var(--text);font-size:12px;font-weight:600}
 
 /* ---------- Threat Insights panel (dashboard) ---------- */
