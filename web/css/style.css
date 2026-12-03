@@ -390,7 +390,8 @@ a.disabled{pointer-events:none;opacity:.4;text-decoration:none}
 .app.shell{flex-direction:row;height:100vh;height:100dvh}
 .side{width:248px;flex:none;display:flex;flex-direction:column;gap:12px;padding:22px 16px 18px;border-right:1px solid var(--line);background:rgba(var(--chrome),.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow-y:auto;z-index:5}
 .side-brand{gap:12px;padding:4px 6px;justify-content:center;cursor:default}
-.side-brand .logo-box{width:52px;height:52px;border-radius:15px}
+.side-brand .logo-box{width:58px;height:58px;border-radius:16px}
+.side-brand .logo-box svg{width:38px;height:41px}
 .side-brand .brand-name{font-size:23px}
 .side-tag{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-4px}
 .menu-label{font-size:11px;letter-spacing:2px;color:var(--muted);text-align:center;margin-top:16px}
